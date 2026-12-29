@@ -124,3 +124,17 @@
 - `T003`, `T004`, `T005`, and `T006` are independent component creation tasks and can run in parallel
 - `T012`, `T015`, and `T018` can be worked on concurrently once the page components are available
 - `T027`, `T028`, `T029`, and `T030` are cross-cutting validation tasks that can run in parallel after implementation
+
+---
+
+## Phase 8: Full Stack Evolution, UI/UX Redesign & Auth Flow
+
+**Purpose**: Align the frontend with modern SaaS UI/UX standards, PT-BR localization, Dark/Light theme support, complete authentication flow, and containerized backend integration.
+
+- [x] T031 Integrate `next-themes` with `src/components/ThemeProvider.tsx` and `src/components/ThemeToggle.tsx` (Dark/Light mode switcher)
+- [x] T032 Switch typography to Inter (sans-serif) in `app/layout.tsx` and unify interface copy to Portuguese (PT-BR)
+- [x] T033 Redesign `app/dashboard/page.tsx` with compact sticky header, metrics cards (Total, Pendentes, Em progresso, Concluídas), colored status badges, and Lucide trash icon
+- [x] T034 Create `app/register/page.tsx` consuming `POST /users` and link it from `app/login/page.tsx`
+- [x] T035 Improve `app/login/page.tsx` contrast, add `allowedDevOrigins` in `next.config.ts`, and add subtle entrance animation (`.animate-auth-card`) in `app/globals.css` for `/login` and `/register`
+- [x] T036 Run `task-manager-api` (`task_manager_api`) and PostgreSQL (`task_manager_db`) via Docker Compose and verify end-to-end task persistence
+- [x] T037 Validate production build (`npm run build`) with routes `/`, `/login`, `/register`, `/dashboard`, and `/_not-found`

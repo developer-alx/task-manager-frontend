@@ -78,3 +78,12 @@ app/
 ## Complexity Tracking
 
 No constitution violations are expected. The feature is a single-page UI enhancement with a config-driven content contract and no new backend or global state layer.
+
+## Evolution Update (SaaS Redesign & Full Stack Integration)
+
+The project has evolved beyond the initial config-driven profile landing page into a full-stack Task Manager SaaS interface:
+- **Routes**: `/login`, `/register`, `/dashboard`, `/`
+- **Theming & Typography**: Inter (sans-serif) + Light/Dark mode via `next-themes` (`ThemeProvider`, `ThemeToggle`)
+- **Localization**: Unified in Portuguese (PT-BR)
+- **Motion**: Subtle CSS entrance animation (`.animate-auth-card`) on `/login` and `/register`
+- **Backend Integration**: REST API (`task_manager_api`) + PostgreSQL 15 (`task_manager_db`) running in Docker Compose on port `3333`
