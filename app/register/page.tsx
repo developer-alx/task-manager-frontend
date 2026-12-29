@@ -33,11 +33,11 @@ export default function RegisterPage() {
 
   return (
     <main className="relative flex min-h-screen items-center justify-center bg-zinc-50 px-4 py-10 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
-      <div className="absolute right-4 top-4">
+      <div className="fixed right-4 top-4 z-30">
         <ThemeToggle />
       </div>
 
-      <div className="w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm sm:p-8 dark:border-zinc-800 dark:bg-zinc-900/70">
+      <div className="animate-auth-card w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm transition-all duration-200 hover:shadow-md sm:p-8 dark:border-zinc-800 dark:bg-zinc-900/70 dark:hover:border-zinc-700">
         <h1 className="text-xl font-semibold tracking-tight">Criar conta</h1>
         <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
           Cadastre-se para começar a gerenciar suas tarefas.
