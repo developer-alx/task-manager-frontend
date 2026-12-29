@@ -42,7 +42,7 @@ export default function LoginPage() {
           onSubmit={handleLogin}
         >
           <div className="grid gap-2">
-            <Label htmlFor="email">
+            <Label htmlFor="email" className="text-sm font-medium text-slate-200">
               E-mail
             </Label>
 
@@ -60,7 +60,7 @@ export default function LoginPage() {
           </div>
 
           <div className="grid gap-2">
-            <Label htmlFor="password">
+            <Label htmlFor="password" className="text-sm font-medium text-slate-200">
               Senha
             </Label>
 
