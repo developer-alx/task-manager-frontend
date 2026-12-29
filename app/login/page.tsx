@@ -1,13 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { FormEvent, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-
 import { useAuth } from "@/src/hooks/useAuth";
-
-import { AuthCard } from "@/src/components/ui/AuthCard";
-import { Input } from "@/src/components/ui/Input";
-import { Label } from "@/src/components/ui/Label";
+import { ThemeToggle } from "@/src/components/ThemeToggle";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -15,68 +12,89 @@ export default function LoginPage() {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  async function handleLogin(
-    e: React.FormEvent<HTMLFormElement>
-  ) {
+  async function handleLogin(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-
+    setError(null);
+    setSubmitting(true);
     try {
       await login(email, password);
-
       router.push("/dashboard");
-    } catch (error) {
-      console.error(error);
-
-      alert("Falha no login");
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "E-mail ou senha inválidos."
+      );
+    } finally {
+      setSubmitting(false);
     }
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center overflow-hidden bg-black px-4 py-10 text-slate-100">
-      <div className="w-full max-w-md">
-        <AuthCard
-          title="Bem-vindo de volta"
-          description="Use seu e-mail e senha para acessar sua conta."
-          submitLabel="Entrar"
-          onSubmit={handleLogin}
-        >
-          <div className="grid gap-2">
-            <Label htmlFor="email" className="text-sm font-medium text-slate-200">
-              E-mail
-            </Label>
+    <main className="relative flex min-h-screen items-center justify-center bg-zinc-50 px-4 py-10 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+      <div className="absolute right-4 top-4">
+        <ThemeToggle />
+      </div>
 
-            <Input
+      <div className="w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm sm:p-8 dark:border-zinc-800 dark:bg-zinc-900/70">
+        <h1 className="text-xl font-semibold tracking-tight">
+          Bem-vindo de volta
+        </h1>
+        <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+          Use seu e-mail e senha para acessar sua conta.
+        </p>
+
+        <form onSubmit={handleLogin} className="mt-6 flex flex-col gap-4">
+          <div>
+            <label htmlFor="email" className="mb-1 block text-sm font-medium">
+              E-mail
+            </label>
+            <input
               id="email"
               type="email"
               placeholder="seu@email.com"
               value={email}
-              onChange={(e) =>
-                setEmail(e.target.value)
-              }
-              className="rounded-xl border-slate-700 bg-slate-950/80 text-slate-100 placeholder:text-slate-500 focus-visible:ring-blue-500"
+              onChange={(e) => setEmail(e.target.value)}
+              className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm outline-none focus:border-zinc-500 focus:ring-2 focus:ring-zinc-500/20 dark:border-zinc-700 dark:bg-zinc-950"
               required
             />
           </div>
 
-          <div className="grid gap-2">
-            <Label htmlFor="password" className="text-sm font-medium text-slate-200">
+          <div>
+            <label htmlFor="password" className="mb-1 block text-sm font-medium">
               Senha
-            </Label>
-
-            <Input
+            </label>
+            <input
               id="password"
               type="password"
               placeholder="••••••••"
               value={password}
-              onChange={(e) =>
-                setPassword(e.target.value)
-              }
-              className="rounded-xl border-slate-700 bg-slate-950/80 text-slate-100 placeholder:text-slate-500 focus-visible:ring-blue-500"
+              onChange={(e) => setPassword(e.target.value)}
+              className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm outline-none focus:border-zinc-500 focus:ring-2 focus:ring-zinc-500/20 dark:border-zinc-700 dark:bg-zinc-950"
               required
             />
           </div>
-        </AuthCard>
+
+          {error && (
+            <p className="text-xs text-red-600 dark:text-red-400">{error}</p>
+          )}
+
+          <button
+            type="submit"
+            disabled={submitting}
+            className="inline-flex h-10 w-full items-center justify-center rounded-lg bg-zinc-900 px-4 text-sm font-medium text-white transition hover:bg-zinc-800 disabled:opacity-60 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+          >
+            {submitting ? "Entrando..." : "Entrar"}
+          </button>
+        </form>
+
+        <p className="mt-5 text-center text-xs text-zinc-500 dark:text-zinc-400">
+          Ainda não tem conta?{" "}
+          <Link href="/register" className="font-medium text-zinc-900 underline dark:text-zinc-100">
+            Criar conta
+          </Link>
+        </p>
       </div>
     </main>
   );
